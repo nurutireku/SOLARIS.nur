@@ -1,0 +1,142 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080B12">
+  <meta name="description" content="SOLARIS.nur — интерактивная научная 3D-платформа о Солнечной системе: прошлое, настоящее, будущее, планеты и 454 записи орбит спутников NASA/JPL.">
+  <title>SOLARIS.nur — 3D Солнечная система</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'solar_system/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'solar_system/orbits-3d.css' %}?v=20261216-2">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "{% static 'solar_system/vendor/three/build/three.module.js' %}",
+        "three/addons/": "{% static 'solar_system/vendor/three/examples/jsm/' %}"
+      }
+    }
+  </script>
+</head>
+<body
+  data-static-base="{% static 'solar_system/' %}"
+  data-satellite-catalog="{% static 'solar_system/satellites.json' %}"
+  data-satellite-details="{% static 'solar_system/satellite-details.json' %}"
+>
+  <header class="orbit-header">
+    <a class="orbit-brand" href="{% url 'home' %}" aria-label="SOLARIS.nur — на главную">
+      <svg class="brand-emblem" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="10.5" fill="#0B101B" stroke="#AEB7C4" stroke-opacity="0.7" stroke-width="1.2"/>
+        <path d="M16 18 A10.5 10.5 0 0 1 31 16" fill="none" stroke="#F4F5F7" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="24" cy="24" rx="20" ry="6.8" fill="none" stroke="#AEB7C4" stroke-opacity="0.85" stroke-width="1.2" transform="rotate(-22 24 24)"/>
+        <circle cx="39" cy="17" r="1.8" fill="#F4F5F7"/>
+        <circle cx="11" cy="13" r="1" fill="#AEB7C4"/>
+      </svg>
+      <span class="brand-wordmark">SOLARIS<span>.nur</span></span>
+    </a>
+    <span class="orbit-tagline">ОТ НАЧАЛА · ЧЕРЕЗ НАСТОЯЩЕЕ · В БУДУЩЕЕ</span>
+    <div class="header-actions">
+      <button type="button" id="btn-open-encyclopedia" class="header-btn">Энциклопедия</button>
+      <span class="orbit-header-mode">3D-ПЛАТФОРМА</span>
+    </div>
+  </header>
+
+  <main class="orbit-page">
+    <section class="orbit-scene-card" aria-label="Интерактивная трёхмерная модель">
+      <div id="orbit-scene" class="orbit-scene" role="application" aria-label="Трёхмерная модель Солнечной системы. Перетаскивайте для вращения, используйте колесо мыши для масштаба."></div>
+
+      <div class="scene-heading">
+        <span>ГЕЛИОЦЕНТРИЧЕСКАЯ МОДЕЛЬ · <em id="scene-epoch-label">Сегодня</em></span>
+        <strong id="scene-date-label"></strong>
+      </div>
+
+      <div class="camera-presets" aria-label="Ракурсы камеры">
+        <button type="button" data-view="top">Сверху</button>
+        <button type="button" data-view="side">Сбоку</button>
+        <button type="button" data-view="angle" aria-pressed="true">Под углом</button>
+        <button type="button" data-view="reset">Сброс</button>
+      </div>
+
+      <nav id="quick-jump-bar" class="quick-jump-bar" aria-label="Быстрый выбор небесных тел"></nav>
+
+      <div class="epoch-timeline-shell" aria-label="Путешествие во времени по эпохам Солнечной системы">
+        <div id="epoch-timeline-track" class="epoch-timeline-track"></div>
+      </div>
+
+      <div class="scene-hint">Перетаскивание — вращение · колесо — масштаб · клик по объекту или подписи — фокус</div>
+    </section>
+
+    <aside class="orbit-controls">
+      <section id="planet-facts" class="control-card planet-facts" aria-live="polite">
+        <p class="control-eyebrow">ИССЛЕДУЙТЕ СИСТЕМУ</p>
+        <h2>Солнечная система</h2>
+        <p>Выберите Солнце, планету или спутник в 3D-сцене либо на панели быстрого перехода, чтобы изучить орбиту, внутреннее строение, историю и миссии. В каталоге 454 записи орбит спутников.</p>
+        <p class="model-limit-note">Орбиты планет (1930–2030) вычисляются офлайн по приближённым элементам NASA/JPL. Масштабы небесных тел увеличены для наглядности; подтверждённые измерения отделены от моделей прошлого и будущего.</p>
+        <p class="fact-sources">Источники: <a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener noreferrer">NASA · Солнце</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener noreferrer">NASA / NSSDC</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener noreferrer">NASA / JPL</a></p>
+      </section>
+
+      <div class="control-card">
+        <p class="control-eyebrow">ВРЕМЯ И ОРБИТЫ (1930–2030)</p>
+        <div class="time-sim-row">
+          <button type="button" id="sim-play-toggle" class="primary-action-btn" aria-pressed="false">Пуск</button>
+          <select id="sim-speed" aria-label="Скорость течения времени">
+            <option value="1">1 д / сек</option>
+            <option value="10" selected>10 д / сек</option>
+            <option value="60">60 д / сек</option>
+            <option value="365">1 год / сек</option>
+          </select>
+          <button type="button" id="sim-today" class="ghost-btn">Сегодня</button>
+        </div>
+        <label for="orbit-date" class="sr-only-gap">Дата наблюдения</label>
+        <input id="orbit-date" type="date" min="1930-01-01" max="2030-12-31">
+        <p class="control-help">Средние элементы JPL, приближённый расчёт · 1930–2030. Не эфемерида для навигации.</p>
+      </div>
+
+      <div class="control-card" id="epoch-info-card"></div>
+
+      <div class="control-card">
+        <p class="control-eyebrow">МАСШТАБ И СЛОИ СЦЕНЫ</p>
+        <label for="planet-size">Увеличение размеров тел</label>
+        <div class="range-row">
+          <input id="planet-size" type="range" min="5" max="50" value="28">
+          <output id="planet-size-value" for="planet-size">28×</output>
+        </div>
+        <p class="control-help">Расстояния между орбитами сохраняются; тела увеличены: <span id="size-scale-note">28×</span>.</p>
+        <div class="layer-toggles">
+          <label class="layer-chip"><input type="checkbox" id="toggle-orbits" checked><span>Орбиты</span></label>
+          <label class="layer-chip"><input type="checkbox" id="toggle-belts" checked><span>Пояса астероидов</span></label>
+          <label class="layer-chip"><input type="checkbox" id="toggle-constellations" checked><span>Созвездия</span></label>
+          <label class="layer-chip"><input type="checkbox" id="toggle-labels" checked><span>Подписи</span></label>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <p class="control-eyebrow">СПУТНИКИ (454 ЗАПИСИ КАТАЛОГА)</p>
+        <p class="control-help">Показываются все записи NASA/JPL для выбранной планеты (снимок 7 октября 2026). Далёкие орбиты сжаты логарифмически.</p>
+        <div id="satellite-planet-toggles" class="satellite-toggles" aria-label="Показать спутники планеты"></div>
+        <p id="satellite-status" class="control-help" aria-live="polite">Спутники скрыты.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="encyclopedia-modal" class="encyclopedia-modal" role="dialog" aria-modal="true" aria-labelledby="encyclopedia-title" hidden>
+    <div class="encyclopedia-dialog">
+      <div class="encyclopedia-header">
+        <div>
+          <p class="control-eyebrow">НАУЧНАЯ ЭНЦИКЛОПЕДИЯ SOLARIS.nur</p>
+          <h2 id="encyclopedia-title">От зарождения системы к далёкому будущему</h2>
+        </div>
+        <button type="button" id="btn-close-encyclopedia" class="ghost-btn" aria-label="Закрыть энциклопедию">Закрыть ✕</button>
+      </div>
+      <div class="encyclopedia-layout">
+        <nav id="encyclopedia-nav" class="encyclopedia-nav" aria-label="Разделы энциклопедии"></nav>
+        <div id="encyclopedia-body" class="encyclopedia-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'solar_system/orbit-math.js' %}?v=20261216-2"></script>
+  <script src="{% static 'solar_system/solar-encyclopedia.js' %}?v=20261216-2"></script>
+  <script type="module" src="{% static 'solar_system/orbits-3d.js' %}?v=20261216-2"></script>
+</body>
+</html>
