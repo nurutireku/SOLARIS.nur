@@ -120,6 +120,8 @@ class SolarSystemPageTests(SimpleTestCase):
 
         for rel in (
             "solar_system/i18n.js",
+            "solar_system/comparison.js",
+            "solar_system/compare.css",
             "solar_system/orbit-math.js",
             "solar_system/solar-encyclopedia.js",
             "solar_system/celestial-bodies.js",
@@ -162,3 +164,14 @@ class SolarSystemPageTests(SimpleTestCase):
         self.assertEqual(catalog["Content-Type"], "application/json")
         self.assertEqual(len(catalog.json()), 454)
         self.assertIsInstance(details.json(), dict)
+
+    def test_comparison_page_and_planet_api_are_available(self):
+        page = self.client.get(reverse("comparison"))
+        planets = self.client.get(reverse("planet-catalog"))
+
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'id="planet-picker"')
+        self.assertContains(page, 'id="comparison-grid"')
+        self.assertEqual(planets.status_code, 200)
+        self.assertEqual(len(planets.json()), 8)
+        self.assertTrue(all("names" in planet and "source" in planet for planet in planets.json()))

@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ active_language|default:'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLARIS.nur — Сравнение планет</title>
+  <link rel="stylesheet" href="{% static 'solar_system/orbits-3d.css' %}?v=20261219-1">
+  <link rel="stylesheet" href="{% static 'solar_system/compare.css' %}?v=20261219-1">
+</head>
+<body
+  data-static-base="{% static 'solar_system/' %}"
+  data-planet-catalog="{% url 'planet-catalog' %}"
+>
+  <header class="orbit-header">
+    <a class="orbit-brand" href="{% url 'home' %}" aria-label="SOLARIS.nur">
+      <span class="brand-wordmark">SOLARIS<span>.nur</span></span>
+    </a>
+    <nav class="compare-nav" aria-label="Основная навигация">
+      <a href="{% url 'home' %}">3D Explorer</a>
+      <a class="is-active" href="{% url 'comparison' %}">Сравнение</a>
+    </nav>
+    <form action="{% url 'set_language' %}" method="post" class="language-switcher">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.get_full_path }}">
+      <select name="language" aria-label="Язык / Language" onchange="this.form.submit()">
+        <option value="ru"{% if active_language|slice:':2' == 'ru' %} selected{% endif %}>RU</option>
+        <option value="en"{% if active_language|slice:':2' == 'en' %} selected{% endif %}>EN</option>
+      </select>
+    </form>
+  </header>
+
+  <main class="compare-page">
+    <section class="compare-hero">
+      <p class="control-eyebrow" data-i18n="compareEyebrow">СРАВНЕНИЕ НЕБЕСНЫХ ТЕЛ</p>
+      <h1 data-i18n="compareTitle">Планетарная матрица</h1>
+      <p data-i18n="compareIntro">Выберите до четырёх планет и сравните физические параметры по единому источнику данных NASA/NSSDC.</p>
+    </section>
+
+    <section class="planet-picker" id="planet-picker" aria-label="Выбор планет"></section>
+    <section class="comparison-grid" id="comparison-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="{% static 'solar_system/i18n.js' %}?v=20261219-1"></script>
+  <script src="{% static 'solar_system/comparison.js' %}?v=20261219-1"></script>
+</body>
+</html>

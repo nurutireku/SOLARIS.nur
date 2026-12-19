@@ -37,6 +37,7 @@
     <span class="orbit-tagline" data-i18n="tagline">ОТ НАЧАЛА · ЧЕРЕЗ НАСТОЯЩЕЕ · В БУДУЩЕЕ</span>
     <div class="header-actions">
       <button type="button" id="btn-open-encyclopedia" class="header-btn" data-i18n="encyclopedia">Энциклопедия</button>
+      <a class="header-btn" href="{% url 'comparison' %}" data-i18n="comparison">Сравнение</a>
       <form action="{% url 'set_language' %}" method="post" class="language-switcher" aria-label="Language">
         {% csrf_token %}
         <input name="next" type="hidden" value="{{ request.get_full_path }}">
