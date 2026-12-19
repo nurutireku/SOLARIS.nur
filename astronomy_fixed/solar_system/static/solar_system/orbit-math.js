@@ -1,4 +1,5 @@
 (() => {
+  const t = window.SolarI18n?.t || ((key) => key);
   const J2000_JULIAN_DAY = 2451545;
   const MILLISECONDS_PER_DAY = 86400000;
   const KILOMETERS_PER_AU = 149597870.7;
@@ -32,9 +33,9 @@
 
   const SUN_DATA = {
     id: 'sun',
-    name: 'Солнце',
+    name: t('sun'),
     latinName: 'Sol',
-    type: 'звезда · жёлтый карлик (G2V)',
+    type: t('sunType'),
     color: '#E6A45B',
     diameterKm: 1392700,
     massKg: '1,9885 × 10³⁰ кг (99,86% массы системы)',
@@ -56,8 +57,8 @@
   const PLANETS = [
     {
       id: 'mercury',
-      name: 'Меркурий',
-      type: 'каменистая планета',
+      name: t('mercury'),
+      type: t('rockPlanet'),
       color: '#A59B8C',
       diameterKm: 4879.4,
       mass24Kg: 0.330,
@@ -84,8 +85,8 @@
     },
     {
       id: 'venus',
-      name: 'Венера',
-      type: 'каменистая планета',
+      name: t('venus'),
+      type: t('rockPlanet'),
       color: '#DDB67B',
       diameterKm: 12103.6,
       mass24Kg: 4.87,
@@ -112,8 +113,8 @@
     },
     {
       id: 'earth',
-      name: 'Земля',
-      type: 'каменистая планета',
+      name: t('earth'),
+      type: t('rockPlanet'),
       color: '#4E94D4',
       diameterKm: 12742,
       mass24Kg: 5.97,
@@ -140,8 +141,8 @@
     },
     {
       id: 'mars',
-      name: 'Марс',
-      type: 'каменистая планета',
+      name: t('mars'),
+      type: t('rockPlanet'),
       color: '#D26B48',
       diameterKm: 6779,
       mass24Kg: 0.642,
@@ -168,8 +169,8 @@
     },
     {
       id: 'jupiter',
-      name: 'Юпитер',
-      type: 'газовый гигант',
+      name: t('jupiter'),
+      type: t('gasGiant'),
       color: '#C89566',
       diameterKm: 139820,
       mass24Kg: 1898,
@@ -196,8 +197,8 @@
     },
     {
       id: 'saturn',
-      name: 'Сатурн',
-      type: 'газовый гигант',
+      name: t('saturn'),
+      type: t('gasGiant'),
       color: '#DCC280',
       diameterKm: 116460,
       mass24Kg: 568,
@@ -224,8 +225,8 @@
     },
     {
       id: 'uranus',
-      name: 'Уран',
-      type: 'ледяной гигант',
+      name: t('uranus'),
+      type: t('iceGiant'),
       color: '#7BC4C4',
       diameterKm: 50724,
       mass24Kg: 86.8,
@@ -252,8 +253,8 @@
     },
     {
       id: 'neptune',
-      name: 'Нептун',
-      type: 'ледяной гигант',
+      name: t('neptune'),
+      type: t('iceGiant'),
       color: '#4B74C8',
       diameterKm: 49244,
       mass24Kg: 102,

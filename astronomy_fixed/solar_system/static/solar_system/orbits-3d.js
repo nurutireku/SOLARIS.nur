@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const t = window.SolarI18n?.t || ((key) => key);
 import {
   AssetBank,
   createBeltInstancedMesh,
@@ -632,6 +634,9 @@ function renderSatellites(planetId) {
 }
 
 function satelliteWord(count) {
+  if (window.SolarI18n?.language === 'en') {
+    return count === 1 ? 'satellite' : 'satellites';
+  }
   const finalTwo = count % 100;
   if (finalTwo >= 11 && finalTwo <= 14) return 'спутников';
   const finalDigit = count % 10;
@@ -680,13 +685,13 @@ function renderPlanetToggles() {
           if (other !== checkbox) other.checked = false;
         });
       }
-      status.textContent = checkbox.checked ? 'Загружаем каталог спутников…' : 'Спутники скрыты.';
+      status.textContent = checkbox.checked ? t('loadingSatellites') : t('satellitesHidden');
       try {
         await toggleSatelliteSystem(planet.id, checkbox.checked);
         if (checkbox.checked) {
           const records = satelliteRecords.filter((satellite) => satellite.planetId === planet.id);
           const knownSizes = records.filter((satellite) => satelliteDetails[satellite.code]?.diameterKm).length;
-          status.textContent = `Показано ${records.length} ${satelliteWord(records.length)}; физические данные для ${knownSizes}.`;
+          status.textContent = `${t('satellitesShown')} ${records.length} ${satelliteWord(records.length)}; ${t('physicalDataFor')} ${knownSizes}.`;
           selectPlanet(planet);
         } else if (activePlanetId === planet.id) {
           showPlanetFacts(planet);
@@ -694,7 +699,7 @@ function renderPlanetToggles() {
       } catch (error) {
         checkbox.checked = false;
         renderSatellites('');
-        status.textContent = `Ошибка загрузки спутников: ${error.message}`;
+        status.textContent = `${t('satelliteLoadError')}: ${error.message}`;
         console.error('Не удалось показать спутники выбранной планеты.', error);
       }
     });
@@ -708,9 +713,9 @@ function renderPlanetToggles() {
 function renderInspectorTabs(activeTab, hasMoonsTab, onTabChange) {
   const tabsHtml = `
     <div class="inspector-tabs" role="tablist">
-      <button type="button" role="tab" data-tab="specs" aria-selected="${activeTab === 'specs'}">Данные</button>
-      <button type="button" role="tab" data-tab="story" aria-selected="${activeTab === 'story'}">История и миссии</button>
-      ${hasMoonsTab ? `<button type="button" role="tab" data-tab="moons" aria-selected="${activeTab === 'moons'}">Спутники</button>` : ''}
+      <button type="button" role="tab" data-tab="specs" aria-selected="${activeTab === 'specs'}">${t('specs')}</button>
+      <button type="button" role="tab" data-tab="story" aria-selected="${activeTab === 'story'}">${t('story')}</button>
+      ${hasMoonsTab ? `<button type="button" role="tab" data-tab="moons" aria-selected="${activeTab === 'moons'}">${t('moons')}</button>` : ''}
     </div>`;
   return tabsHtml;
 }
@@ -772,12 +777,12 @@ function showPlanetFacts(planet) {
       bodyHtml = `
         <div class="moons-browser">
           <div class="moon-filter-row">
-            <button type="button" data-sat-filter="all" class="${activeSatelliteFilter === 'all' ? 'is-active' : ''}">Все (${allForPlanet.length})</button>
-            <button type="button" data-sat-filter="major" class="${activeSatelliteFilter === 'major' ? 'is-active' : ''}">Крупные</button>
-            <button type="button" data-sat-filter="regular" class="${activeSatelliteFilter === 'regular' ? 'is-active' : ''}">Регулярные</button>
-            <button type="button" data-sat-filter="irregular" class="${activeSatelliteFilter === 'irregular' ? 'is-active' : ''}">Нерегулярные</button>
+            <button type="button" data-sat-filter="all" class="${activeSatelliteFilter === 'all' ? 'is-active' : ''}">${t('all')} (${allForPlanet.length})</button>
+            <button type="button" data-sat-filter="major" class="${activeSatelliteFilter === 'major' ? 'is-active' : ''}">${t('major')}</button>
+            <button type="button" data-sat-filter="regular" class="${activeSatelliteFilter === 'regular' ? 'is-active' : ''}">${t('regular')}</button>
+            <button type="button" data-sat-filter="irregular" class="${activeSatelliteFilter === 'irregular' ? 'is-active' : ''}">${t('irregular')}</button>
           </div>
-          <input type="search" id="moon-search-input" class="moon-search" placeholder="Поиск спутника по названию..." value="${satelliteSearchQuery.replace(/"/g, '&quot;')}">
+          <input type="search" id="moon-search-input" class="moon-search" placeholder="${t('moonSearch')}" value="${satelliteSearchQuery.replace(/"/g, '&quot;')}">
           <ul class="moon-list">
             ${filtered.slice(0, 60).map((s) => {
               const hasDetail = Boolean(satelliteDetails?.[s.code]);
@@ -1271,7 +1276,7 @@ const todayBtn = document.getElementById('sim-today');
 playBtn?.addEventListener('click', () => {
   if (activeEpochId !== 'present') applyCosmicEpoch('present');
   isPlaying = !isPlaying;
-  playBtn.textContent = isPlaying ? 'Пауза' : 'Пуск';
+  playBtn.textContent = isPlaying ? t('pause') : t('play');
   playBtn.setAttribute('aria-pressed', String(isPlaying));
 });
 speedSelect?.addEventListener('change', () => {
@@ -1280,7 +1285,7 @@ speedSelect?.addEventListener('change', () => {
 todayBtn?.addEventListener('click', () => {
   isPlaying = false;
   if (playBtn) {
-    playBtn.textContent = 'Пуск';
+    playBtn.textContent = t('play');
     playBtn.setAttribute('aria-pressed', 'false');
   }
   currentDate = todayISO;

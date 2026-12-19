@@ -34,6 +34,7 @@ class SolarSystemPageTests(SimpleTestCase):
         self.assertContains(response, "/static/solar_system/orbit-math.js")
         self.assertContains(response, "/static/solar_system/solar-encyclopedia.js")
         self.assertContains(response, "/static/solar_system/orbits-3d.js")
+        self.assertContains(response, "/static/solar_system/i18n.js")
         self.assertNotContains(response, "fonts.googleapis.com")
         self.assertNotContains(response, "unpkg.com/three")
         self.assertNotContains(response, "/map/")
@@ -118,6 +119,7 @@ class SolarSystemPageTests(SimpleTestCase):
         from django.contrib.staticfiles import finders
 
         for rel in (
+            "solar_system/i18n.js",
             "solar_system/orbit-math.js",
             "solar_system/solar-encyclopedia.js",
             "solar_system/celestial-bodies.js",
