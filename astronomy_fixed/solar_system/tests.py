@@ -152,3 +152,13 @@ class SolarSystemPageTests(SimpleTestCase):
         self.assertEqual(normalize_language("ru-RU"), "ru")
         self.assertEqual(normalize_language("en-US"), "en")
         self.assertEqual(normalize_language("de"), "ru")
+
+    def test_satellite_catalog_api_uses_the_shared_repository(self):
+        catalog = self.client.get(reverse("satellite-catalog"))
+        details = self.client.get(reverse("satellite-details"))
+
+        self.assertEqual(catalog.status_code, 200)
+        self.assertEqual(details.status_code, 200)
+        self.assertEqual(catalog["Content-Type"], "application/json")
+        self.assertEqual(len(catalog.json()), 454)
+        self.assertIsInstance(details.json(), dict)

@@ -20,8 +20,8 @@
 </head>
 <body
   data-static-base="{% static 'solar_system/' %}"
-  data-satellite-catalog="{% static 'solar_system/satellites.json' %}"
-  data-satellite-details="{% static 'solar_system/satellite-details.json' %}"
+  data-satellite-catalog="{% url 'satellite-catalog' %}"
+  data-satellite-details="{% url 'satellite-details' %}"
 >
   <header class="orbit-header">
     <a class="orbit-brand" href="{% url 'home' %}" aria-label="SOLARIS.nur — на главную">
