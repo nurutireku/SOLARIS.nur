@@ -952,6 +952,8 @@ function selectSun() {
 
 function selectPlanet(planet) {
   activePlanetId = planet.id;
+  const aiLink = document.getElementById('btn-open-ai');
+  if (aiLink) aiLink.href = `/ai/?planet=${encodeURIComponent(planet.id)}`;
   activeSatelliteCode = '';
   activeObjectKind = 'planet';
   setActiveNavButton(planet.id);

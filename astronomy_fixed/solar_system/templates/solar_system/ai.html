@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ active_language|default:'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLARIS AI — Your Astronomy Companion</title>
+  <link rel="stylesheet" href="{% static 'solar_system/orbits-3d.css' %}?v=20261219-1">
+  <link rel="stylesheet" href="{% static 'solar_system/ai.css' %}?v=20261219-1">
+</head>
+<body data-context-page="ai">
+  <header class="orbit-header">
+    <a class="orbit-brand" href="{% url 'home' %}" aria-label="SOLARIS.nur">
+      <span class="brand-wordmark">SOLARIS<span>.nur</span></span>
+    </a>
+    <nav class="ai-nav">
+      <a href="{% url 'home' %}" data-i18n="explorer">3D Explorer</a>
+      <a href="{% url 'comparison' %}" data-i18n="comparison">Сравнение</a>
+    </nav>
+    <form action="{% url 'set_language' %}" method="post" class="language-switcher">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.get_full_path }}">
+      <select name="language" aria-label="Язык / Language" onchange="this.form.submit()">
+        <option value="ru"{% if active_language|slice:':2' == 'ru' %} selected{% endif %}>RU</option>
+        <option value="en"{% if active_language|slice:':2' == 'en' %} selected{% endif %}>EN</option>
+      </select>
+    </form>
+  </header>
+
+  <main class="ai-page">
+    <aside class="ai-orbital-panel">
+      <div class="ai-mark" aria-hidden="true"><span></span></div>
+      <p class="control-eyebrow" data-i18n="aiEyebrow">ИНТЕЛЛЕКТУАЛЬНЫЙ НАУЧНЫЙ ПОМОЩНИК</p>
+      <h1>SOLARIS AI</h1>
+      <p data-i18n="aiSubtitle">Your Intelligent Astronomy Companion.</p>
+      <div class="context-chip" id="context-chip" data-i18n="aiContextGeneral">Контекст: общая Солнечная система</div>
+    </aside>
+
+    <section class="ai-conversation" aria-label="SOLARIS AI conversation">
+      <div class="ai-messages" id="ai-messages" aria-live="polite">
+        <article class="ai-message ai-message-assistant" data-i18n="aiWelcome">
+          Задайте научный вопрос о Солнечной системе. Я отвечаю по локальной базе SOLARIS.nur и указываю источники.
+        </article>
+      </div>
+      <div class="ai-suggestions" id="ai-suggestions"></div>
+      <form class="ai-input" id="ai-form">
+        {% csrf_token %}
+        <label class="sr-only-gap" for="ai-message" data-i18n="aiInputLabel">Вопрос для SOLARIS AI</label>
+        <textarea id="ai-message" name="message" rows="2" maxlength="2000" data-i18n-placeholder="aiPlaceholder" placeholder="Например: Почему Марс красный?"></textarea>
+        <button type="submit" class="primary-action-btn" data-i18n="aiSend">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="{% static 'solar_system/i18n.js' %}?v=20261219-1"></script>
+  <script src="{% static 'solar_system/ai.js' %}?v=20261219-1"></script>
+</body>
+</html>

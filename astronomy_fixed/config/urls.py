@@ -11,5 +11,7 @@ urlpatterns = [
     path("api/catalog/satellite-details/", views.satellite_details, name="satellite-details"),
     path("api/catalog/planets/", views.planet_catalog, name="planet-catalog"),
     path("compare/", views.comparison, name="comparison"),
+    path("ai/", views.ai_companion, name="ai-companion"),
+    path("api/ai/chat/", views.ai_chat, name="ai-chat"),
     path("i18n/", include("django.conf.urls.i18n")),
 ]

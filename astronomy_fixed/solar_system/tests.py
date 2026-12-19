@@ -122,6 +122,8 @@ class SolarSystemPageTests(SimpleTestCase):
             "solar_system/i18n.js",
             "solar_system/comparison.js",
             "solar_system/compare.css",
+            "solar_system/ai.js",
+            "solar_system/ai.css",
             "solar_system/orbit-math.js",
             "solar_system/solar-encyclopedia.js",
             "solar_system/celestial-bodies.js",
@@ -175,3 +177,27 @@ class SolarSystemPageTests(SimpleTestCase):
         self.assertEqual(planets.status_code, 200)
         self.assertEqual(len(planets.json()), 8)
         self.assertTrue(all("names" in planet and "source" in planet for planet in planets.json()))
+
+    def test_ai_companion_page_and_contextual_local_answer(self):
+        page = self.client.get(reverse("ai-companion"))
+        answer = self.client.post(
+            reverse("ai-chat"),
+            data=json.dumps({
+                "message": "Почему Марс красный?",
+                "context": {"page": "ai", "planetId": "mars"},
+                "language": "ru",
+            }),
+            content_type="application/json",
+        )
+        missing = self.client.post(
+            reverse("ai-chat"),
+            data=json.dumps({"message": ""}),
+            content_type="application/json",
+        )
+
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'id="ai-messages"')
+        self.assertEqual(answer.status_code, 200)
+        self.assertIn("оксидами железа", answer.json()["answer"])
+        self.assertTrue(answer.json()["suggestions"])
+        self.assertEqual(missing.status_code, 400)
