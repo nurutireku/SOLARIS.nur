@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ active_language|default:'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLARIS.nur — Science Lab</title>
+  <link rel="stylesheet" href="{% static 'solar_system/orbits-3d.css' %}?v=20261219-1">
+  <link rel="stylesheet" href="{% static 'solar_system/lab.css' %}?v=20261219-1">
+</head>
+<body data-planet-catalog="{% url 'planet-catalog' %}">
+  <header class="orbit-header">
+    <a class="orbit-brand" href="{% url 'home' %}" aria-label="SOLARIS.nur"><span class="brand-wordmark">SOLARIS<span>.nur</span></span></a>
+    <nav class="lab-nav">
+      <a href="{% url 'home' %}" data-i18n="explorer">3D Explorer</a>
+      <a href="{% url 'comparison' %}" data-i18n="comparison">Сравнение</a>
+      <a class="is-active" href="{% url 'science-lab' %}" data-i18n="lab">Лаборатория</a>
+    </nav>
+    <form action="{% url 'set_language' %}" method="post" class="language-switcher">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.get_full_path }}">
+      <select name="language" aria-label="Язык / Language" onchange="this.form.submit()">
+        <option value="ru"{% if active_language|slice:':2' == 'ru' %} selected{% endif %}>RU</option>
+        <option value="en"{% if active_language|slice:':2' == 'en' %} selected{% endif %}>EN</option>
+      </select>
+    </form>
+  </header>
+
+  <main class="lab-page">
+    <section class="lab-hero">
+      <p class="control-eyebrow" data-i18n="labEyebrow">ИНТЕРАКТИВНАЯ НАУЧНАЯ ЛАБОРАТОРИЯ</p>
+      <h1 data-i18n="labTitle">Измеряйте космические процессы</h1>
+      <p data-i18n="labIntro">Параметрические расчёты на основе стандартных Newtonian/Kepplerian формул. Модель не является навигационным эфемерисом.</p>
+    </section>
+
+    <section class="lab-grid">
+      <article class="lab-card">
+        <h2 data-i18n="keplerTitle">Орбитальный период Кеплера</h2>
+        <label for="semi-major"><span data-i18n="semiMajor">Большая полуось</span>: <output id="semi-major-output">1.00 AU</output></label>
+        <input id="semi-major" type="range" min="0.387" max="30" step="0.001" value="1">
+        <div class="lab-result">
+          <span data-i18n="periodResult">Расчётный период</span>
+          <strong id="period-result">365.26 дней</strong>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <h2 data-i18n="gravityTitle">Вес на планете</h2>
+        <label for="body-mass"><span data-i18n="bodyMass">Масса объекта</span>: <output id="body-mass-output">70 kg</output></label>
+        <input id="body-mass" type="range" min="1" max="300" step="1" value="70">
+        <label for="gravity-planet" data-i18n="planetLabel">Планета</label>
+        <select id="gravity-planet"></select>
+        <div class="lab-result">
+          <span data-i18n="weightResult">Вес объекта</span>
+          <strong id="weight-result">686.7 N</strong>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <h2 data-i18n="tiltTitle">Наклон оси и полярное освещение</h2>
+        <label for="axial-tilt"><span data-i18n="axialTilt">Наклон оси</span>: <output id="axial-tilt-output">23.44°</output></label>
+        <input id="axial-tilt" type="range" min="0" max="180" step="0.01" value="23.44">
+        <label for="latitude"><span data-i18n="latitude">Широта наблюдателя</span>: <output id="latitude-output">45°</output></label>
+        <input id="latitude" type="range" min="-90" max="90" step="1" value="45">
+        <div class="lab-result">
+          <span data-i18n="polarDay">Максимальная высота Солнца у горизонта</span>
+          <strong id="max-solar-height">68.56°</strong>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="{% static 'solar_system/i18n.js' %}?v=20261219-1"></script>
+  <script src="{% static 'solar_system/lab.js' %}?v=20261219-1"></script>
+</body>
+</html>

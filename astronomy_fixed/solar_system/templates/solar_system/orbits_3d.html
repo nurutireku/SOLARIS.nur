@@ -39,6 +39,7 @@
       <button type="button" id="btn-open-encyclopedia" class="header-btn" data-i18n="encyclopedia">Энциклопедия</button>
       <a class="header-btn" href="{% url 'comparison' %}" data-i18n="comparison">Сравнение</a>
       <a class="header-btn" id="btn-open-ai" href="{% url 'ai-companion' %}" data-i18n="ai">SOLARIS AI</a>
+      <a class="header-btn" href="{% url 'science-lab' %}" data-i18n="lab">Лаборатория</a>
       <form action="{% url 'set_language' %}" method="post" class="language-switcher" aria-label="Language">
         {% csrf_token %}
         <input name="next" type="hidden" value="{{ request.get_full_path }}">

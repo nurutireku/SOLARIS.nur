@@ -124,6 +124,8 @@ class SolarSystemPageTests(SimpleTestCase):
             "solar_system/compare.css",
             "solar_system/ai.js",
             "solar_system/ai.css",
+            "solar_system/lab.js",
+            "solar_system/lab.css",
             "solar_system/orbit-math.js",
             "solar_system/solar-encyclopedia.js",
             "solar_system/celestial-bodies.js",
@@ -201,3 +203,11 @@ class SolarSystemPageTests(SimpleTestCase):
         self.assertIn("оксидами железа", answer.json()["answer"])
         self.assertTrue(answer.json()["suggestions"])
         self.assertEqual(missing.status_code, 400)
+
+    def test_science_lab_page_is_available(self):
+        page = self.client.get(reverse("science-lab"))
+
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'id="semi-major"')
+        self.assertContains(page, 'id="gravity-planet"')
+        self.assertContains(page, 'id="axial-tilt"')

@@ -13,5 +13,6 @@ urlpatterns = [
     path("compare/", views.comparison, name="comparison"),
     path("ai/", views.ai_companion, name="ai-companion"),
     path("api/ai/chat/", views.ai_chat, name="ai-chat"),
+    path("lab/", views.science_lab, name="science-lab"),
     path("i18n/", include("django.conf.urls.i18n")),
 ]

@@ -45,6 +45,14 @@ def ai_companion(request):
     )
 
 
+def science_lab(request):
+    return render(
+        request,
+        "solar_system/lab.html",
+        {"active_language": get_language() or "ru"},
+    )
+
+
 @require_POST
 def ai_chat(request):
     try:
