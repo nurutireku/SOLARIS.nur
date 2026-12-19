@@ -6,6 +6,9 @@ from pathlib import Path
 from django.test import SimpleTestCase
 from django.urls import reverse
 
+from .data_repository import load_satellite_catalog, load_satellite_details
+from .i18n import normalize_language
+
 
 STATIC_DIR = Path(__file__).parent / "static" / "solar_system"
 
@@ -125,3 +128,25 @@ class SolarSystemPageTests(SimpleTestCase):
             found = finders.find(rel)
             self.assertIsNotNone(found, f"Static file not resolved by Django finders: {rel}")
             self.assertTrue(Path(found).is_file())
+
+    def test_language_switch_foundation_is_available(self):
+        response = self.client.post(
+            "/i18n/setlang/",
+            {"language": "en", "next": "/"},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.client.cookies["solaris_language"].value, "en")
+        response = self.client.get("/")
+        self.assertContains(response, '<html lang="en">')
+        self.assertContains(response, 'value="en" selected')
+
+    def test_server_data_repository_reads_existing_catalogs(self):
+        records = load_satellite_catalog()
+        details = load_satellite_details()
+
+        self.assertEqual(len(records), 454)
+        self.assertIsInstance(details, dict)
+        self.assertEqual(normalize_language("ru-RU"), "ru")
+        self.assertEqual(normalize_language("en-US"), "en")
+        self.assertEqual(normalize_language("de"), "ru")

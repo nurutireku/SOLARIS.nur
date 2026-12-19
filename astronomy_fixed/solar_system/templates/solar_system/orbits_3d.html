@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html lang="ru">
+<html lang="{{ active_language|default:'ru' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,6 +37,14 @@
     <span class="orbit-tagline">ОТ НАЧАЛА · ЧЕРЕЗ НАСТОЯЩЕЕ · В БУДУЩЕЕ</span>
     <div class="header-actions">
       <button type="button" id="btn-open-encyclopedia" class="header-btn">Энциклопедия</button>
+      <form action="{% url 'set_language' %}" method="post" class="language-switcher" aria-label="Language">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <select name="language" aria-label="Язык / Language" onchange="this.form.submit()">
+          <option value="ru"{% if active_language|slice:':2' == 'ru' %} selected{% endif %}>RU</option>
+          <option value="en"{% if active_language|slice:':2' == 'en' %} selected{% endif %}>EN</option>
+        </select>
+      </form>
       <span class="orbit-header-mode">3D-ПЛАТФОРМА</span>
     </div>
   </header>

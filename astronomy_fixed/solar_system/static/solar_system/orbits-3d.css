@@ -70,6 +70,16 @@ a:hover { color: var(--text); }
   letter-spacing: 0.12em;
 }
 .header-actions { display: flex; align-items: center; gap: 10px; }
+.language-switcher select {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-bright);
+  border-radius: 999px;
+  background: rgba(8, 11, 18, 0.88);
+  color: var(--text);
+  font: 600 11px var(--mono);
+  cursor: pointer;
+}
 .header-btn {
   padding: 7px 14px;
   border: 1px solid var(--line-bright);

@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 from django.views.generic import RedirectView
 
 from solar_system import views
@@ -7,4 +7,5 @@ from solar_system import views
 urlpatterns = [
     path("", views.home, name="home"),
     path("orbits/", RedirectView.as_view(pattern_name="home", permanent=False)),
+    path("i18n/", include("django.conf.urls.i18n")),
 ]
